@@ -139,8 +139,10 @@ The size of `psi.npy` grows quickly with $n$: 5 MB for $n = 4$, and about 250 MB
 ```sh
 pip install -r requirements.txt
 
-# 2D slice: --plane xz (through the Z axis, at azimuth --angle) or xy (cone θ = --angle, default 90°)
-python orbitals/visualize2d.py results/n4_l3_m1 --quantity density|real|imag --plane xz --angle 0
+# 2D slices: by default XZ (ϕ = 0°) and XY side by side, on one colour scale
+python orbitals/visualize2d.py results/n4_l3_m1 --quantity density|real|imag
+# ... or one plane: xz (through the Z axis, at azimuth --angle) or xy (cone θ = --angle, default 90°)
+python orbitals/visualize2d.py results/n4_l3_m1 --plane xz --angle 0
 
 # 3D isosurfaces enclosing the given fractions of ∫|Ψ|² (opens a browser, or writes --html)
 python orbitals/visualize3d.py results/n4_l3_m1 --fraction 0.5 0.9 --grid 80
